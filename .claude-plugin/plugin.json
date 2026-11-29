@@ -1,7 +1,7 @@
 {
   "name": "fullsight",
   "displayName": "Fullsight",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Find, install and share the AI skills and MCP servers your company approved in Fullsight.",
   "author": {
     "name": "Ernst Development LLC",
@@ -9,11 +9,13 @@
     "url": "https://fullsight.app"
   },
   "homepage": "https://fullsight.app",
+  "repository": "https://github.com/fullsight-app/fullsight-plugin",
   "license": "MIT",
   "keywords": [
     "skills",
     "mcp",
     "registry",
     "ai-governance"
-  ]
+  ],
+  "hooks": "./claude/hooks.json"
 }

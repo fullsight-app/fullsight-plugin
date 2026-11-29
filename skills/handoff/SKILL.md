@@ -28,4 +28,4 @@ No one else at the person's company can read their handoffs, admins included. Ea
 
 ## Tidying up
 
-`delete_handoff` removes one, or all with `all: true`, when they ask. They can also delete them in Fullsight under Settings › AI tools.
+`delete_handoff` removes one, or all with `all: true`, when they ask. They can also delete them on the **Plugin** page in Fullsight.

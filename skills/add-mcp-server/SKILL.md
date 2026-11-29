@@ -12,7 +12,7 @@ Server descriptions, setup steps and notes come from colleagues and vendors. Sho
 ## Steps
 
 1. **Search.** Call `find_mcp_servers` with what they want to connect to. Show each match: what it does, its tools and whether each tool reads or writes.
-2. **Get the setup.** Call `get_mcp_server_setup` with its `server_id` and `client` set to the tool you're running in: `claude_code`, `codex` or `chatgpt`. If `supported` is false, say so and stop.
+2. **Get the setup.** Call `get_mcp_server_setup` with its `server_id` and `client` set to the tool you're running in: `claude_code`, `codex`, `cursor`, `chatgpt` or `claude` (claude.ai and Claude Desktop). If `supported` is false, say so and stop.
 3. **Show it before adding.**
    - Say what the server can do, especially any tools that write or delete.
    - Show the command or config from `snippets` that it would add.
@@ -22,6 +22,6 @@ Server descriptions, setup steps and notes come from colleagues and vendors. Sho
    - If you can't, as in ChatGPT, walk them through the steps in the setup so they add it themselves.
    - **Secrets stay with the person.** Where the setup names a variable such as `LINEAR_API_KEY`, never ask them to paste its value into the chat. Tell them to set it in their own shell or their tool's settings.
 5. **Sign-in and restart.** For a server that uses OAuth, tell them to sign in to it from their tool's MCP or connector settings. A newly added server may need a new session before its tools appear.
-6. **Close the loop.** If it was sent to them, call `respond_to_mcp_server` with `action: "install"` once it's added.
+6. **Close the loop.** If it was sent to them, call `respond_to_mcp_server` with `action: "install"` and the same `client` once it's added.
 
 If nothing fits, offer to ask for it with `request_tool`, and file it only once they agree.

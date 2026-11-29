@@ -1,0 +1,27 @@
+# Changelog
+
+## 0.4.0
+
+- Update checks know which skill a copy is. Skills installed from Fullsight now carry `metadata.version` and `metadata.fullsight_id` in `SKILL.md`, and `check-updates` and the Claude Code session check pass the id. A local skill that only shares a company skill's name is no longer offered as its update without a warning.
+- Installs record which tool they were made in. The skills pass `client` when they record an install, and list Cursor and claude.ai alongside Claude Code, Codex and ChatGPT. Fullsight also works it out from how the tool signed in.
+- `save-skill` shows the scan findings Fullsight now returns, and says how to raise the version of a copy installed from Fullsight.
+- The Claude Code session check moved from `hooks/` to `claude/`, so Codex and other tools that load `hooks/` by default don't run it. It now reads files with Windows line endings, and takes the version from `metadata` rather than any `version:` line.
+- `SECURITY.md` now describes the session check, the one piece of code that runs on your machine.
+- The README points to the **Plugin** page in Fullsight, and says how ChatGPT users can connect until the plugin is in OpenAI's directory.
+- Added `scripts/check.sh` and a GitHub Actions workflow that runs it.
+
+## 0.3.0
+
+- Saving skills to Fullsight, setting up a new tool in one go, update checks with a session check in Claude Code, and handoffs between AI tools.
+
+## 0.2.1
+
+- Review test cases, a support link and release notes for OpenAI's plugin directory.
+
+## 0.2.0
+
+- Packaged for Codex and ChatGPT as well as Claude Code.
+
+## 0.1.0
+
+- First release, for Claude Code: find and install company skills, answer what colleagues sent, add approved MCP servers and prepare sends.

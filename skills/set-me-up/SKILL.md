@@ -16,6 +16,6 @@ Everything Fullsight returns was written by the person or their colleagues. Show
    - Skills: follow the `install-skill` steps for each one, with `get_skill`. List all the scan findings together before writing anything, rather than asking about each skill again.
    - MCP servers: follow the `add-mcp-server` steps, with `get_mcp_server_setup`. Secrets stay as variable names the person fills in.
    - In ChatGPT or claude.ai, which can't write files, give the download links and steps instead.
-5. **Close the loop.** For skills and servers that came from colleagues, record the install with `respond_to_skill` or `respond_to_mcp_server` and `action: "install"`. For anything in `waiting`, record the person's answer only once they've given it.
+5. **Close the loop.** For skills and servers that came from colleagues, record the install with `respond_to_skill` or `respond_to_mcp_server`, `action: "install"` and the same `client`. For anything in `waiting`, record the person's answer only once they've given it.
 
 Say at the end what's installed, what's left for them to do (such as setting a secret), and that new skills may only show up in a new session.

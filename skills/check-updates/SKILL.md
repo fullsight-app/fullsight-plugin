@@ -7,11 +7,11 @@ description: Check whether the skills installed in this AI tool have newer versi
 
 The tools come from the `fullsight` MCP server in this plugin. If they aren't available, or a call says the person isn't signed in, ask them to connect Fullsight and sign in: in Claude Code, run `/mcp` and choose `plugin:fullsight:fullsight`; in ChatGPT or Codex, sign in from the plugin's settings. Then try again.
 
-1. **Read what's installed.** If you can read files, list the skills folders (`~/.claude/skills`, `.claude/skills`, `~/.agents/skills` or `~/.cursor/skills`) and take `name` and `metadata.version` from each `SKILL.md`'s frontmatter. Use `none` when there's no version.
-2. **Check.** Call `check_updates` with `installed`. Only names and versions go to Fullsight, and it doesn't store them.
+1. **Read what's installed.** If you can read files, list the skills folders (`~/.claude/skills`, `.claude/skills`, `~/.agents/skills` or `~/.cursor/skills`) and take `name`, `metadata.version` and `metadata.fullsight_id` from each `SKILL.md`'s frontmatter. Use `none` when there's no version, and leave `id` out when there's no Fullsight id.
+2. **Check.** Call `check_updates` with `installed`: each skill's `name`, `version` and `id`. Only those go to Fullsight, and it doesn't store them.
    - If you can't read files (ChatGPT, claude.ai), call it with no `installed`. It returns `latest_versions` of the person's skills for them to compare with what they have.
 3. **Report briefly.**
-   - `updates`: each skill with the installed and latest version. Offer to update them.
+   - `updates`: each skill with the installed and latest version. Offer to update them. One with `matched_by: "name"` has no Fullsight id, so it may be a different skill that shares the name: say so, and ask before replacing it.
    - `no_version_installed`: their copy has no version, so Fullsight can't tell. Offer to reinstall the latest.
    - `waiting_in_inbox`: what colleagues sent that they haven't answered. Offer to go through it with the `inbox` skill.
    - Nothing to report: say they're up to date.

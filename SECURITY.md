@@ -2,4 +2,6 @@
 
 If you find a security problem in this plugin or in Fullsight, please email [support@fullsight.app](mailto:support@fullsight.app) before telling anyone else, with what you found and how to reproduce it. The same contact is at [fullsight.app/.well-known/security.txt](https://fullsight.app/.well-known/security.txt).
 
-The plugin contains no code that runs on your machine: it's skills (instructions) and the address of Fullsight's MCP server, which signs in as you through your browser.
+The only code in the plugin that runs on your machine is `claude/session-start.sh`, which Claude Code runs when a session starts. It reads the name, version and Fullsight id from the `SKILL.md` of each skill in `~/.claude/skills` and the project's `.claude/skills`, and prints them for Claude. It makes no network calls and writes nothing. Set `FULLSIGHT_SESSION_CHECK=off` to turn it off. Other tools don't run it.
+
+Everything else is skills (instructions) and the address of Fullsight's MCP server, which signs in as you through your browser.
