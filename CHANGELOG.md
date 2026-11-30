@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- Works in Gemini CLI. `gemini-extension.json` loads the eight skills and Fullsight's MCP server; install it with `gemini extensions install https://github.com/fullsight-app/fullsight-plugin`. The session check stays Claude Code only.
+- The skills list `gemini_cli` among the tools, so installs made there are recorded against Gemini CLI and go into `~/.gemini/skills`. `check-updates` reads that folder too.
+
 ## 0.4.0
 
 - Update checks know which skill a copy is. Skills installed from Fullsight now carry `metadata.version` and `metadata.fullsight_id` in `SKILL.md`, and `check-updates` and the Claude Code session check pass the id. A local skill that only shares a company skill's name is no longer offered as its update without a warning.

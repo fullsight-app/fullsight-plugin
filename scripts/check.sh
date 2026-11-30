@@ -6,22 +6,22 @@ cd "$(dirname "$0")/.."
 fail=0
 say() { printf '%s\n' "$*"; }
 
-# Every manifest parses, and both versions match: installs only update when `version` changes, in both.
+# Every manifest parses, and the versions match: installs only update when `version` changes, in each of them.
 python3 - <<'PY' || fail=1
 import json, sys
-files = [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "plugin.json", "mcp.json", ".mcp.json", ".agents/plugins/marketplace.json", "claude/hooks.json"]
+files = [".claude-plugin/plugin.json", ".claude-plugin/marketplace.json", "plugin.json", "mcp.json", ".mcp.json", ".agents/plugins/marketplace.json", "claude/hooks.json", "gemini-extension.json"]
 data = {}
 for f in files:
     try:
         data[f] = json.load(open(f))
     except Exception as e:
         sys.exit(f"{f} doesn't parse: {e}")
-versions = {f: data[f]["version"] for f in (".claude-plugin/plugin.json", "plugin.json")}
+versions = {f: data[f]["version"] for f in (".claude-plugin/plugin.json", "plugin.json", "gemini-extension.json")}
 if len(set(versions.values())) != 1:
     sys.exit(f"Versions differ: {versions}")
 if data[".claude-plugin/plugin.json"].get("hooks") != "./claude/hooks.json":
     sys.exit(".claude-plugin/plugin.json must point hooks at ./claude/hooks.json")
-urls = {data[".mcp.json"]["mcpServers"]["fullsight"]["url"], data["mcp.json"]["mcpServers"]["fullsight"]["url"]}
+urls = {data[".mcp.json"]["mcpServers"]["fullsight"]["url"], data["mcp.json"]["mcpServers"]["fullsight"]["url"], data["gemini-extension.json"]["mcpServers"]["fullsight"]["httpUrl"]}
 if urls != {"https://fullsight.app/api/mcp"}:
     sys.exit(f"The MCP server addresses differ: {urls}")
 print(f"manifests: ok (version {versions['plugin.json']})")

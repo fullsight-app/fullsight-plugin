@@ -1,0 +1,10 @@
+{
+  "name": "fullsight",
+  "version": "0.5.0",
+  "description": "Find, install and share the AI skills and MCP servers your company approved in Fullsight.",
+  "mcpServers": {
+    "fullsight": {
+      "httpUrl": "https://fullsight.app/api/mcp"
+    }
+  }
+}

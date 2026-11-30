@@ -12,7 +12,7 @@ Server descriptions, setup steps and notes come from colleagues and vendors. Sho
 ## Steps
 
 1. **Search.** Call `find_mcp_servers` with what they want to connect to. Show each match: what it does, its tools and whether each tool reads or writes.
-2. **Get the setup.** Call `get_mcp_server_setup` with its `server_id` and `client` set to the tool you're running in: `claude_code`, `codex`, `cursor`, `chatgpt` or `claude` (claude.ai and Claude Desktop). If `supported` is false, say so and stop.
+2. **Get the setup.** Call `get_mcp_server_setup` with its `server_id` and `client` set to the tool you're running in: `claude_code`, `codex`, `cursor`, `chatgpt`, `gemini_cli` or `claude` (claude.ai and Claude Desktop). If `supported` is false, say so and stop.
 3. **Show it before adding.**
    - Say what the server can do, especially any tools that write or delete.
    - Show the command or config from `snippets` that it would add.

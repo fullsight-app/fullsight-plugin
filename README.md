@@ -1,4 +1,4 @@
-# Fullsight plugin for Claude Code and Codex
+# Fullsight plugin for Claude Code, Codex and Gemini CLI
 
 Find, install and share the AI skills and MCP servers your company approved in [Fullsight](https://fullsight.app), without leaving your AI tool.
 
@@ -23,6 +23,14 @@ codex plugin add fullsight@fullsight
 ```
 
 Then sign in to Fullsight when it asks.
+
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/fullsight-app/fullsight-plugin
+```
+
+Then start Gemini CLI, run `/mcp auth fullsight` and sign in to Fullsight in the browser. Fullsight has no Gemini CLI setup steps yet for the MCP servers your company approved, so in Gemini CLI the plugin finds them but says it can't add them.
 
 ### ChatGPT and other AI tools
 
@@ -72,11 +80,12 @@ This check is Claude Code only. Its files are in `claude/` rather than `hooks/`,
 | `claude/` | Claude Code only: the check at the start of a session |
 | `.claude-plugin/`, `.mcp.json` | Claude Code's manifest, marketplace and MCP server |
 | `plugin.json`, `mcp.json`, `.agents/plugins/marketplace.json`, `assets/` | Codex and ChatGPT's manifest, MCP server, marketplace and logo |
+| `gemini-extension.json` | Gemini CLI's manifest and MCP server |
 | `scripts/check.sh`, `tests/` | Checks run before each release and on every push |
 
 ## Changing the plugin
 
-Run `sh scripts/check.sh` before committing. It checks that the manifests parse and their versions match, that nothing is in `hooks/`, runs the session check against sample skills, and runs `claude plugin validate --strict` when Claude Code is installed. Raise `version` in both `.claude-plugin/plugin.json` and `plugin.json` for any change people should get: installs stay on the old version until it changes. Note what changed in `CHANGELOG.md`.
+Run `sh scripts/check.sh` before committing. It checks that the manifests parse and their versions match, that nothing is in `hooks/`, runs the session check against sample skills, and runs `claude plugin validate --strict` when Claude Code is installed. Raise `version` in `.claude-plugin/plugin.json`, `plugin.json` and `gemini-extension.json` for any change people should get: installs stay on the old version until it changes. Note what changed in `CHANGELOG.md`.
 
 ## Privacy
 
