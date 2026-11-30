@@ -85,7 +85,7 @@ This check is Claude Code only. Its files are in `claude/` rather than `hooks/`,
 
 ## Changing the plugin
 
-Run `sh scripts/check.sh` before committing. It checks that the manifests parse and their versions match, that nothing is in `hooks/`, runs the session check against sample skills, and runs `claude plugin validate --strict` when Claude Code is installed. Raise `version` in `.claude-plugin/plugin.json`, `plugin.json` and `gemini-extension.json` for any change people should get: installs stay on the old version until it changes. Note what changed in `CHANGELOG.md`.
+Run `sh scripts/check.sh` before committing. It checks that the manifests parse and their versions match, that nothing is in `hooks/`, runs the session check against sample skills, and runs `claude plugin validate --strict` when Claude Code is installed. Raise `version` in `.claude-plugin/plugin.json`, `plugin.json` and `gemini-extension.json` for any change people should get: installs stay on the old version until it changes. Note what changed in `CHANGELOG.md`. After pushing, publish a GitHub release tagged with the new version (`v0.5.0` and so on): Gemini CLI installs and updates from the latest release, not from `main`.
 
 ## Privacy
 
