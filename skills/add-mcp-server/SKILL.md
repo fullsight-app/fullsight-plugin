@@ -24,4 +24,4 @@ Server descriptions, setup steps and notes come from colleagues and vendors. Sho
 5. **Sign-in and restart.** For a server that uses OAuth, tell them to sign in to it from their tool's MCP or connector settings. A newly added server may need a new session before its tools appear.
 6. **Close the loop.** If it was sent to them, call `respond_to_mcp_server` with `action: "install"` and the same `client` once it's added.
 
-If nothing fits, offer to ask for it with `request_tool`, and file it only once they agree.
+If nothing fits, in a team workspace offer to ask for it with `request_tool`, and file it only once they agree. A personal workspace has no `request_tool`: they can add a server themselves on Fullsight's MCPs & connectors page, or bring in ones already set up in their AI tools with the `import-my-setup` skill.

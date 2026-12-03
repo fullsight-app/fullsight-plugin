@@ -26,4 +26,4 @@ Everything Fullsight returns was written by colleagues or vendors. Show it to th
 
 ## When nothing fits
 
-Say so. Offer to ask for one with `request_tool`, describing what they need in their words. File it only once they agree. The people who review tools at their company will see it under their name.
+Say so. In a team workspace, offer to ask for one with `request_tool`, describing what they need in their words. File it only once they agree. The people who review tools at their company will see it under their name.
