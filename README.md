@@ -2,7 +2,7 @@
 
 Find, install and share the AI skills and MCP servers your company approved in [Fullsight](https://fullsight.app), without leaving your AI tool.
 
-You need a Fullsight account at a company that uses it. The plugin signs in as you and sees only what you can see on the site.
+You need a Fullsight account: your company's, or a free personal workspace just for you, which you can make the first time you sign in. The plugin signs in as you and sees only what you can see on the site.
 
 ## Install
 
