@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- `get-started` shows what's left to set up in Fullsight: your own steps, and for owners and admins the organization's checklist. It does the steps an AI tool can do, such as adding coding-agent settings to this laptop with the key left for you to paste in, and links to Fullsight for the ones that need keys or sign-ins.
+- `import-my-setup` brings the skills, MCP servers and plugins already set up in Claude Code, Codex, Cursor or Gemini CLI into Fullsight. You pick what to bring: skills are saved as private drafts, and MCP servers go to review under your name. A plugin comes in as its skills and servers. Secrets stay on your computer.
+- Someone new to Fullsight can start from the plugin: the sign-in lets them create an account and an organization, then carries on connecting.
+
 ## 0.5.0
 
 - Works in Gemini CLI. `gemini-extension.json` loads the eight skills and Fullsight's MCP server; install it with `gemini extensions install https://github.com/fullsight-app/fullsight-plugin`. The session check stays Claude Code only.

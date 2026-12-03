@@ -1,6 +1,6 @@
 {
   "name": "fullsight",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Find, install and share the AI skills and MCP servers your company approved in Fullsight.",
   "mcpServers": {
     "fullsight": {

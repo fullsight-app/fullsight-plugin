@@ -43,6 +43,8 @@ Either way, you approve the connection on a Fullsight page that says what it can
 - "Do we have a skill for writing release notes?" Searches your company's shared skills and shows the scan findings. Claude Code and Codex install the one you pick; tools that can't write files give you the download and steps.
 - "What's been sent to me?" Lists skills and MCP servers colleagues sent you, so you can accept, decline or install them.
 - "Is there an approved MCP server for Linear?" Finds approved servers and adds one with the setup for your tool. Secrets stay with you: it names the variables to set and never asks for their values.
+- "What's left to set up in Fullsight?" Shows what's left for you and, for owners and admins, the organization's setup steps. It does the ones it can, like bringing in your skills or adding coding-agent settings to this laptop (you paste the key in yourself), and links to Fullsight for the rest.
+- "Bring my skills and MCP servers into Fullsight." Finds the skills, MCP servers and plugins set up in this tool and brings in the ones you pick: skills as your private drafts, MCP servers sent for review under your name. Secrets stay on your computer: it sends the names of variables and headers, never their values.
 - "Set me up with Fullsight." In a tool you just connected, installs your own skills and the ones colleagues sent you, adds your MCP servers, and asks about anything still waiting for an answer.
 - "Are my skills up to date?" Compares your installed skills with Fullsight's latest versions and offers to update them. Skills installed from Fullsight carry their version and a Fullsight id in `SKILL.md`, so it knows which skill each one is.
 - "Save a handoff" and, in another tool, "pick up my last handoff". Carries where you got to from one AI tool to the next. No one else at your company can read your handoffs, admins included, and each is deleted after 14 days.
@@ -59,6 +61,8 @@ The assistant asks before installing or adding anything. Skills, server descript
 | `inbox` | See and answer what colleagues sent you |
 | `add-mcp-server` | Find an approved MCP server and add it |
 | `save-skill` | Save a skill to your library as a private draft |
+| `get-started` | See what's left to set up, and do the steps an AI tool can |
+| `import-my-setup` | Bring the skills, MCP servers and plugins in this tool into Fullsight |
 | `set-me-up` | Set up everything you have in Fullsight in this tool |
 | `check-updates` | Check your installed skills for newer versions |
 | `handoff` | Save where you got to, or pick up a handoff in another tool |
@@ -76,7 +80,7 @@ This check is Claude Code only. Its files are in `claude/` rather than `hooks/`,
 
 | Path | For |
 | :- | :- |
-| `skills/` | The eight skills, shared by every tool |
+| `skills/` | The ten skills, shared by every tool |
 | `claude/` | Claude Code only: the check at the start of a session |
 | `.claude-plugin/`, `.mcp.json` | Claude Code's manifest, marketplace and MCP server |
 | `plugin.json`, `mcp.json`, `.agents/plugins/marketplace.json`, `assets/` | Codex and ChatGPT's manifest, MCP server, marketplace and logo |
