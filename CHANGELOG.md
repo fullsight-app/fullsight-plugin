@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1
+
+- Works in Codex again: Codex refused the extra OpenAI sign-in settings in `mcp.json`, so it never started Fullsight's MCP server or offered to sign in. `scripts/check.sh` now catches that.
+- `inbox` and `share` say they're for team workspaces, and how to tell a personal workspace from a plugin that isn't connected. `install-skill` and `add-mcp-server` offer a request only in a team workspace.
+
 ## 0.6.0
 
 - `get-started` shows what's left to set up in Fullsight: your own steps, and for owners and admins the organization's checklist. It does the steps an AI tool can do, such as adding coding-agent settings to this laptop with the key left for you to paste in, and links to Fullsight for the ones that need keys or sign-ins.

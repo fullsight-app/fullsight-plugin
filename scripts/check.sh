@@ -24,6 +24,10 @@ if data[".claude-plugin/plugin.json"].get("hooks") != "./claude/hooks.json":
 urls = {data[".mcp.json"]["mcpServers"]["fullsight"]["url"], data["mcp.json"]["mcpServers"]["fullsight"]["url"], data["gemini-extension.json"]["mcpServers"]["fullsight"]["httpUrl"]}
 if urls != {"https://fullsight.app/api/mcp"}:
     sys.exit(f"The MCP server addresses differ: {urls}")
+# Codex refuses a server entry with any other field ("unknown field"), and then never starts it or offers to sign in.
+extra = set(data["mcp.json"]["mcpServers"]["fullsight"]) - {"type", "url", "headers"}
+if extra:
+    sys.exit(f"mcp.json's server has fields Codex rejects: {sorted(extra)}")
 print(f"manifests: ok (version {versions['plugin.json']})")
 PY
 

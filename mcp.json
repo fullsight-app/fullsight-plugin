@@ -3,17 +3,7 @@
   "mcpServers": {
     "fullsight": {
       "type": "streamable-http",
-      "url": "https://fullsight.app/api/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "client": {
-              "mode": "cimd"
-            }
-          }
-        }
-      }
+      "url": "https://fullsight.app/api/mcp"
     }
   }
 }
