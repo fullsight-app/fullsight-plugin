@@ -1,7 +1,7 @@
 {
   "name": "fullsight",
   "description": "The Fullsight plugin for Claude Code.",
-  "owner": { "name": "Ernst Development LLC", "email": "support@fullsight.app", "url": "https://fullsight.app" },
+  "owner": { "name": "Fullsight", "email": "support@fullsight.app", "url": "https://fullsight.app" },
   "plugins": [
     {
       "name": "fullsight",
