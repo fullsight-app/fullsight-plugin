@@ -43,6 +43,12 @@ for f in skills/*/SKILL.md; do
 done
 say "skills: checked $(ls skills | wc -l | tr -d ' ')"
 
+# Every skill tells the person how to sign in in each tool the same way, so the wording can't drift apart again.
+signin='in Claude Code, run `/mcp` and choose `plugin:fullsight:fullsight`; in Gemini CLI, run `/mcp auth fullsight`; in Codex, run `codex mcp login fullsight` or sign in from the plugin'"'"'s settings; in ChatGPT, sign in from the plugin'"'"'s settings.'
+for f in skills/*/SKILL.md; do
+  grep -qF "$signin" "$f" || { say "$f doesn't have the standard sign-in sentence (see skills/inbox/SKILL.md)"; fail=1; }
+done
+
 sh tests/session-start.sh || fail=1
 
 if command -v claude >/dev/null 2>&1; then

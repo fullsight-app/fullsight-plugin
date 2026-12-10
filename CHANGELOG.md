@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.2
+
+- Every skill gives the same sign-in steps for Claude Code, Gemini CLI, Codex and ChatGPT, and says to try again afterwards. `scripts/check.sh` checks the wording so it can't drift apart again.
+- `set-me-up` looks in every skills folder, `~/.gemini/skills` included, before setting up a skill that's already there.
+- When Fullsight isn't connected, Claude Code is told how to sign in (the session-start check), Gemini CLI reads it from the extension's new `GEMINI.md`, and `get-started` comes up for sign-in questions in any tool.
+- `share` finds the person's own drafts with `my_skills`, since `find_skills` lists only what's shared with the team.
+- `evals/` holds behavior tests for `claude plugin eval`, run against a stand-in for Fullsight's server built from the hub's demo data. See `evals/README.md`.
+
 ## 0.6.1
 
 - Works in Codex again: Codex refused the extra OpenAI sign-in settings in `mcp.json`, so it never started Fullsight's MCP server or offered to sign in. `scripts/check.sh` now catches that.
