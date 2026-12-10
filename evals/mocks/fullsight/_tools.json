@@ -1,0 +1,707 @@
+{
+  "tools": [
+    {
+      "name": "find_skills",
+      "title": "Find skills",
+      "description": "Search the skills shared at the person's company, by what they do. Leave the query out to see what's there.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "What the skill should do, such as 'NDA review'.",
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_skill",
+      "title": "Get a skill's files",
+      "description": "Read a skill's files and scan findings, to review it or install it. Say which AI tool this is, so the install steps fit.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "skill_id": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "client": {
+            "description": "The AI tool the person is using.",
+            "type": "string",
+            "enum": [
+              "claude_code",
+              "claude",
+              "cursor",
+              "codex",
+              "chatgpt",
+              "gemini_cli",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "skill_id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "my_skills",
+      "title": "See my skills",
+      "description": "List the skills the person saved or uploaded to Fullsight, private drafts included. Use get_skill to install one in this tool.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "description": "What the skill does, to narrow the list.",
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "save_skill",
+      "title": "Save a skill to my library",
+      "description": "Save a skill to the person's Fullsight library as a private draft, so they can install it in their other AI tools. Pass every file in the skill folder, with SKILL.md (frontmatter with name and description) at the top. To save a new version of one of their own drafts, pass its skill_id. Only when the person asked to save it.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "files": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300,
+                  "description": "Relative to the skill folder, such as SKILL.md or scripts/run.py."
+                },
+                "content": {
+                  "type": "string",
+                  "description": "The file's text."
+                }
+              },
+              "required": [
+                "path",
+                "content"
+              ]
+            }
+          },
+          "skill_id": {
+            "description": "One of the person's own drafts, from my_skills, to save a new version of it.",
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "files"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "set_me_up",
+      "title": "Set me up in this AI tool",
+      "description": "Everything the person has in Fullsight to set up in this AI tool in one go: their own skills, skills and MCP servers colleagues sent that they accepted, and anything still waiting for their answer. Use when they've just connected a tool or ask to be set up.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "client": {
+            "description": "The AI tool you're running in.",
+            "type": "string",
+            "enum": [
+              "claude_code",
+              "claude",
+              "cursor",
+              "codex",
+              "chatgpt",
+              "gemini_cli",
+              "other"
+            ]
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_started",
+      "title": "What's left to set up",
+      "description": "What's left for the person to do in Fullsight, and for owners and admins, the organization's setup checklist with links. Says which steps this AI tool can help with; the rest are done on the Fullsight site. Use when they're new, ask how to get started, or ask what's left to set up.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "import_mcp_servers",
+      "title": "Bring my MCP servers into Fullsight",
+      "description": "Add MCP servers the person already uses in this AI tool to Fullsight, so their company can review them and colleagues can set them up. Each new one goes to review under their name; ones Fullsight already has are left as they are. Pass names, URLs, commands and the names of variables and headers, never a key, token or other secret. Only the servers the person picked, when they asked.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "servers": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 120,
+                  "description": "The name it has in the AI tool's settings."
+                },
+                "description": {
+                  "description": "What it's for, if you know. Leave it out rather than guess.",
+                  "type": "string",
+                  "maxLength": 2000
+                },
+                "url": {
+                  "description": "A remote server's URL, without any key or token in it.",
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "transport": {
+                  "type": "string",
+                  "enum": [
+                    "http",
+                    "sse",
+                    "stdio"
+                  ]
+                },
+                "command": {
+                  "description": "A local server's command, such as npx.",
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "args": {
+                  "default": [],
+                  "description": "A local server's arguments, minus any that hold a key or token.",
+                  "maxItems": 40,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 500
+                  }
+                },
+                "env_vars": {
+                  "default": [],
+                  "description": "The names of the environment variables it's given. Names only, never values.",
+                  "maxItems": 30,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 64
+                  }
+                },
+                "auth_header": {
+                  "description": "The name of the header a remote server is signed in with, such as Authorization. Never its value.",
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "auth_header_var": {
+                  "description": "A variable name for that header's value, such as LINEAR_TOKEN.",
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "oauth": {
+                  "description": "True when the server signs in through the browser (OAuth) rather than a key.",
+                  "type": "boolean"
+                },
+                "found_in": {
+                  "description": "Where it was set up, such as 'Claude Code user settings' or 'the linear plugin'.",
+                  "type": "string",
+                  "maxLength": 120
+                }
+              },
+              "required": [
+                "name"
+              ]
+            }
+          }
+        },
+        "required": [
+          "servers"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_coding_agent_setup",
+      "title": "Get coding-agent telemetry settings for this laptop",
+      "description": "Owners and admins: the settings that send Claude Code, Codex or Gemini CLI usage from this laptop to Fullsight, to try before deploying them to everyone. The ingest key is a placeholder: the person creates a key on the site and pastes it in themselves.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "agent": {
+            "type": "string",
+            "enum": [
+              "claude_code",
+              "codex",
+              "gemini_cli"
+            ],
+            "description": "The coding agent to set up."
+          }
+        },
+        "required": [
+          "agent"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "check_updates",
+      "title": "Check my skills for updates",
+      "description": "Compare the skills installed in this AI tool with Fullsight's latest versions, and count what's waiting in the person's inbox. Pass the installed skills' names, versions and Fullsight ids (from each SKILL.md's frontmatter) if you can read them; ones Fullsight doesn't know are ignored and nothing is stored.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "installed": {
+            "default": [],
+            "description": "Installed skills: frontmatter name, metadata.version and metadata.fullsight_id.",
+            "maxItems": 300,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 64
+                },
+                "version": {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                "id": {
+                  "description": "metadata.fullsight_id, when the copy has one.",
+                  "type": "string",
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "name",
+                "version"
+              ]
+            }
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "save_handoff",
+      "title": "Save a handoff",
+      "description": "Save where the person got to, so they can pick it up in another AI tool. Write a title and a self-contained summary: the goal, what's done, decisions made, open questions and next steps, with the file paths, names or links needed. Leave out API keys, tokens, passwords and connection strings, even ones the person pasted: say where they keep them instead. Only they can read it, admins included, and it's deleted after 14 days. Only when they asked.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "A few words they'll recognize, such as 'Q3 pricing page copy'."
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000
+          },
+          "client": {
+            "description": "The AI tool you're running in.",
+            "type": "string",
+            "enum": [
+              "claude_code",
+              "claude",
+              "cursor",
+              "codex",
+              "chatgpt",
+              "gemini_cli",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "summary"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "my_handoffs",
+      "title": "See my handoffs",
+      "description": "List the handoffs the person saved in the last 14 days, newest first, with where each came from. Use get_handoff to read one.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_handoff",
+      "title": "Pick up a handoff",
+      "description": "Read a handoff the person saved, to carry on where they left off. Leave the id out for the newest.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "handoff_id": {
+            "type": "string",
+            "maxLength": 100
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "delete_handoff",
+      "title": "Delete a handoff",
+      "description": "Delete one of the person's handoffs, or all of them. Only when they asked.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "handoff_id": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "all": {
+            "default": false,
+            "description": "Delete every handoff instead of one.",
+            "type": "boolean"
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "my_skill_inbox",
+      "title": "See skills and MCP servers sent to me",
+      "description": "List skills and MCP servers colleagues sent the person, with who sent them and whether they've responded. Use get_skill or get_mcp_server_setup to install one.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "respond_to_skill",
+      "title": "Respond to a skill in my inbox",
+      "description": "Record the person's answer to a skill sent to them: accept it, decline it, or mark it installed. Only do this when they've said so.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "delivery_id": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "accept",
+              "decline",
+              "install"
+            ]
+          },
+          "client": {
+            "type": "string",
+            "enum": [
+              "claude",
+              "claude_code",
+              "codex",
+              "chatgpt",
+              "cursor",
+              "gemini_cli",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "delivery_id",
+          "action"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "respond_to_mcp_server",
+      "title": "Respond to an MCP server in my inbox",
+      "description": "Record the person's answer to an MCP server sent to them: accept it, decline it, or mark it installed once they've added it. Only do this when they've said so.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "delivery_id": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "accept",
+              "decline",
+              "install"
+            ]
+          },
+          "client": {
+            "type": "string",
+            "enum": [
+              "claude",
+              "claude_code",
+              "codex",
+              "chatgpt",
+              "cursor",
+              "gemini_cli",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "delivery_id",
+          "action"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
+      }
+    },
+    {
+      "name": "find_mcp_servers",
+      "title": "Find MCP servers",
+      "description": "Search the MCP servers approved at the person's company, by what they connect to or do.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_mcp_server_setup",
+      "title": "Get an MCP server's setup",
+      "description": "Get the steps to add an approved MCP server to the person's AI tool. Secrets stay as variable names they fill in themselves.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "server_id": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "client": {
+            "type": "string",
+            "enum": [
+              "claude_code",
+              "claude",
+              "cursor",
+              "codex",
+              "chatgpt",
+              "gemini_cli",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "server_id",
+          "client"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "request_tool",
+      "title": "Make a request or share an idea",
+      "description": "When nothing at the company fits, file a request on the person's behalf in Fullsight's Requests page: a skill, a tool or connector, an AI app or platform, access or a seat, a workflow idea, an automation, or help and guidance. Only they and the company's approvers, admins and owners can see it; one of them answers it. Only do this once they've agreed to it.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "what": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 1000,
+            "description": "What they need or suggest, in their own words."
+          },
+          "kind": {
+            "default": "other",
+            "description": "skill: instructions an AI tool follows. connector: an MCP server or integration. platform: a new AI app. access: a seat, plan or higher limit. workflow: an idea for how AI could help. automation: something AI could do on a schedule or trigger. guidance: training, a how-to or what's allowed. other: anything else.",
+            "type": "string",
+            "enum": [
+              "skill",
+              "connector",
+              "platform",
+              "access",
+              "workflow",
+              "automation",
+              "guidance",
+              "other"
+            ]
+          }
+        },
+        "required": [
+          "what"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false
+      }
+    },
+    {
+      "name": "find_recipients",
+      "title": "Find people and groups to send to",
+      "description": "Search the people and groups this person could send to, by name. Use the ids with prepare_send.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100,
+            "description": "A name, or part of one."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "prepare_send",
+      "title": "Prepare a send for the person to confirm",
+      "description": "Set up sending a skill or an approved MCP server to people, groups or everyone. This sends nothing: it returns a link where the person checks it and confirms it. Only use it when the person asked for this send themselves.",
+      "inputSchema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "skill",
+              "mcp_server"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "From find_skills or find_mcp_servers."
+          },
+          "people": {
+            "default": [],
+            "description": "Person ids from find_recipients.",
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          "groups": {
+            "default": [],
+            "description": "Group ids from find_recipients.",
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          "everyone": {
+            "default": false,
+            "description": "The whole organization. Always needs an approver.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "kind",
+          "id"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    }
+  ]
+}
