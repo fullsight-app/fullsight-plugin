@@ -1,10 +1,18 @@
-# Fullsight plugin for Claude Code, Codex and Gemini CLI
+# Fullsight plugin for Claude, Codex, Cursor and Gemini CLI
 
 Find, install and share the AI skills and MCP servers your company approved in [Fullsight](https://fullsight.app), without leaving your AI tool.
 
 You need a Fullsight account: your company's, or a free personal workspace just for you, which you can make the first time you sign in. The plugin signs in as you and sees only what you can see on the site.
 
 ## Install
+
+### Claude app (desktop and claude.ai)
+
+1. Open **Customize › Plugins**, choose **Add**, then **Add marketplace**.
+2. Enter `fullsight-app/fullsight-plugin`.
+3. Add **Fullsight** from the list. Open it in **Customize › Plugins**, connect it under **Connectors** and sign in to Fullsight.
+
+On Team and Enterprise plans, an owner may need to allow adding marketplaces and add the Fullsight connector for the organization first. The plugin is saved to your Claude account, so it's in Cowork and Claude Code too.
 
 ### Claude Code
 
@@ -31,6 +39,14 @@ gemini extensions install https://github.com/fullsight-app/fullsight-plugin
 ```
 
 Then start Gemini CLI, run `/mcp auth fullsight` and sign in to Fullsight in the browser. Fullsight has no Gemini CLI setup steps yet for the MCP servers your company approved, so in Gemini CLI the plugin finds them but says it can't add them.
+
+### Cursor
+
+The plugin isn't in Cursor's marketplace yet. Until it is, add Fullsight's MCP server with this link, which Cursor asks you to confirm:
+
+[Add Fullsight to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=fullsight&config=eyJ1cmwiOiJodHRwczovL2Z1bGxzaWdodC5hcHAvYXBpL21jcCJ9)
+
+Then sign in to Fullsight from Cursor's MCP settings. This adds the same tools without the plugin's skills. If the link doesn't open Cursor, add `{"mcpServers": {"fullsight": {"url": "https://fullsight.app/api/mcp"}}}` to `~/.cursor/mcp.json`.
 
 ### ChatGPT and other AI tools
 
@@ -74,7 +90,7 @@ In Claude Code they're `/fullsight:install-skill` and so on.
 
 When a Claude Code session starts, the plugin reads the name, version and Fullsight id of each skill in `~/.claude/skills` and the project's `.claude/skills`, and asks Claude to call `check_updates` once. If a skill has a newer version in Fullsight, or something is waiting in your inbox, Claude mentions it in a line. Otherwise it says nothing. The names, versions and ids go to Fullsight for that check and aren't stored. To turn it off, set `FULLSIGHT_SESSION_CHECK=off` in your environment.
 
-This check is Claude Code only. Its files are in `claude/` rather than `hooks/`, so Codex and other tools that load `hooks/` by default don't run it.
+It runs in Claude Code, and may also run in Cowork sessions on your computer, which load a plugin's hooks. Its files are in `claude/` rather than `hooks/`, so Codex, Cursor and other tools that load `hooks/` by default don't run it.
 
 ## What's in the repository
 
@@ -82,14 +98,15 @@ This check is Claude Code only. Its files are in `claude/` rather than `hooks/`,
 | :- | :- |
 | `skills/` | The ten skills, shared by every tool |
 | `claude/` | Claude Code only: the check at the start of a session |
-| `.claude-plugin/`, `.mcp.json` | Claude Code's manifest, marketplace and MCP server |
+| `.claude-plugin/`, `.mcp.json` | Claude's manifest, marketplace and MCP server (the Claude app and Claude Code) |
+| `.cursor-plugin/` | Cursor's manifest, with the MCP server's address; it reads `skills/` like Codex |
 | `plugin.json`, `mcp.json`, `.agents/plugins/marketplace.json`, `assets/` | Codex and ChatGPT's manifest, MCP server, marketplace and logo |
 | `gemini-extension.json` | Gemini CLI's manifest and MCP server |
 | `scripts/check.sh`, `tests/` | Checks run before each release and on every push |
 
 ## Changing the plugin
 
-Run `sh scripts/check.sh` before committing. It checks that the manifests parse and their versions match, that nothing is in `hooks/`, runs the session check against sample skills, and runs `claude plugin validate --strict` when Claude Code is installed. Raise `version` in `.claude-plugin/plugin.json`, `plugin.json` and `gemini-extension.json` for any change people should get: installs stay on the old version until it changes. Note what changed in `CHANGELOG.md`. After pushing, publish a GitHub release tagged with the new version (`v0.5.0` and so on): Gemini CLI installs and updates from the latest release, not from `main`.
+Run `sh scripts/check.sh` before committing. It checks that the manifests parse and their versions match, that nothing is in `hooks/`, runs the session check against sample skills, and runs `claude plugin validate --strict` when Claude Code is installed. Raise `version` in `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json` and `gemini-extension.json` for any change people should get: installs stay on the old version until it changes. Note what changed in `CHANGELOG.md`. After pushing, publish a GitHub release tagged with the new version (`v0.5.0` and so on): Gemini CLI installs and updates from the latest release, not from `main`.
 
 ## Privacy
 

@@ -5,7 +5,7 @@
 #
 # This lives in claude/ rather than hooks/ on purpose: Codex, Gemini CLI and others load hooks/hooks.json by default,
 # and OpenAI's plugin directory doesn't accept plugins with lifecycle hooks. Claude Code finds it through the "hooks"
-# field in .claude-plugin/plugin.json.
+# field in .claude-plugin/plugin.json, and so may Cowork sessions on the person's computer, which load plugin hooks.
 [ "$FULLSIGHT_SESSION_CHECK" = "off" ] && exit 0
 
 # Prints "name version id" for one SKILL.md, with "none" for a missing version and "-" for a missing id.

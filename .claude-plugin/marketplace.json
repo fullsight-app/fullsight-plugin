@@ -1,6 +1,6 @@
 {
   "name": "fullsight",
-  "description": "The Fullsight plugin for Claude Code.",
+  "description": "The Fullsight plugin for Claude: the Claude app, Cowork and Claude Code.",
   "owner": { "name": "Fullsight", "email": "support@fullsight.app", "url": "https://fullsight.app" },
   "plugins": [
     {

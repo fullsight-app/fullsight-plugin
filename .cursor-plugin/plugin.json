@@ -1,0 +1,24 @@
+{
+  "name": "fullsight",
+  "version": "0.7.0",
+  "description": "Find, install and share the AI skills and MCP servers your company approved in Fullsight.",
+  "author": {
+    "name": "Fullsight",
+    "email": "support@fullsight.app"
+  },
+  "homepage": "https://fullsight.app",
+  "repository": "https://github.com/fullsight-app/fullsight-plugin",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "mcp",
+    "registry",
+    "ai-governance"
+  ],
+  "logo": "assets/logo.png",
+  "mcpServers": {
+    "fullsight": {
+      "url": "https://fullsight.app/api/mcp"
+    }
+  }
+}

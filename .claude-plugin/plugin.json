@@ -1,7 +1,7 @@
 {
   "name": "fullsight",
   "displayName": "Fullsight",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "description": "Find, install and share the AI skills and MCP servers your company approved in Fullsight.",
   "author": {
     "name": "Fullsight",
@@ -11,6 +11,11 @@
   "homepage": "https://fullsight.app",
   "repository": "https://github.com/fullsight-app/fullsight-plugin",
   "license": "MIT",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://fullsight.app/plugin",
+  "supportUrl": "https://fullsight.app/support",
+  "privacyPolicyUrl": "https://fullsight.app/privacy",
+  "termsOfServiceUrl": "https://fullsight.app/terms",
   "keywords": [
     "skills",
     "mcp",

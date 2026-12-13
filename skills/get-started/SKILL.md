@@ -1,11 +1,11 @@
 ---
 name: get-started
-description: Get going with Fullsight - what's left for the person to set up and, for owners and admins, the organization's setup checklist, doing the steps an AI tool can do and linking to the rest. Use when the person is new to Fullsight, just created their organization, asks how to get started, what's left to set up, or how to set up Fullsight for their company. Also use when they ask how to connect or sign in to Fullsight in any AI tool (Claude Code, Codex, Gemini CLI, ChatGPT), or when Fullsight's tools are missing or say they aren't signed in.
+description: Get going with Fullsight - what's left for the person to set up and, for owners and admins, the organization's setup checklist, doing the steps an AI tool can do and linking to the rest. Use when the person is new to Fullsight, just created their organization, asks how to get started, what's left to set up, or how to set up Fullsight for their company. Also use when they ask how to connect or sign in to Fullsight in any AI tool (Claude Code, the Claude app, Codex, Cursor, Gemini CLI, ChatGPT), or when Fullsight's tools are missing or say they aren't signed in.
 ---
 
 # Get started with Fullsight
 
-The tools come from the `fullsight` MCP server in this plugin. If they aren't available, or a call says the person isn't signed in, ask them to connect Fullsight and sign in: in Claude Code, run `/mcp` and choose `plugin:fullsight:fullsight`; in Gemini CLI, run `/mcp auth fullsight`; in Codex, run `codex mcp login fullsight` or sign in from the plugin's settings; in ChatGPT, sign in from the plugin's settings. Someone new can create their account and organization on the pages that open; the connection carries on once they have. Then try again.
+The tools come from the `fullsight` MCP server in this plugin. If they aren't available, or a call says the person isn't signed in, ask them to connect Fullsight and sign in: in Claude Code, run `/mcp` and choose `plugin:fullsight:fullsight`; in the Claude app, open Fullsight in Customize › Plugins and connect it under Connectors; in Cursor, sign in from Fullsight in Cursor's MCP settings; in Gemini CLI, run `/mcp auth fullsight`; in Codex, run `codex mcp login fullsight` or sign in from the plugin's settings; in ChatGPT, sign in from the plugin's settings. Someone new can create their account and organization on the pages that open; the connection carries on once they have. Then try again.
 
 ## Steps
 
