@@ -5,7 +5,7 @@ description: Save where the person got to so they can carry on in another AI too
 
 # Handoffs between AI tools
 
-The tools come from the `fullsight` MCP server in this plugin. If they aren't available, or a call says the person isn't signed in, ask them to connect Fullsight and sign in: in Claude Code, run `/mcp` and choose `plugin:fullsight:fullsight`; in the Claude app, open Fullsight in Customize › Plugins and connect it under Connectors; in Cursor, sign in from Fullsight in Cursor's MCP settings; in Gemini CLI, run `/mcp auth fullsight`; in Codex, run `codex mcp login fullsight` or sign in from the plugin's settings; in ChatGPT, sign in from the plugin's settings. Then try again.
+The tools come from the `fullsight` MCP server in this plugin. If they aren't available, or a call says the person isn't signed in, ask them to connect Fullsight and sign in: in Claude Code, run `/mcp` and choose `plugin:fullsight:Fullsight`; in the Claude app, open Fullsight in Customize › Plugins and connect it under Connectors; in Cursor, sign in from Fullsight in Cursor's MCP settings; in Gemini CLI, run `/mcp auth fullsight`; in Codex, run `codex mcp login fullsight` or sign in from the plugin's settings; in ChatGPT, sign in from the plugin's settings. Then try again.
 
 No one else at the person's company can read their handoffs, admins included. Each is deleted after 14 days, or when they leave their organization. Save one only when they ask.
 

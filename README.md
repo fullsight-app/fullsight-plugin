@@ -21,7 +21,7 @@ claude plugin marketplace add fullsight-app/fullsight-plugin
 claude plugin install fullsight@fullsight
 ```
 
-Then run `/mcp`, choose `plugin:fullsight:fullsight` and sign in to Fullsight in the browser.
+Then run `/mcp`, choose `plugin:fullsight:Fullsight` and sign in to Fullsight in the browser.
 
 ### Codex
 
@@ -44,9 +44,9 @@ Then start Gemini CLI, run `/mcp auth fullsight` and sign in to Fullsight in the
 
 The plugin isn't in Cursor's marketplace yet. Until it is, add Fullsight's MCP server with this link, which Cursor asks you to confirm:
 
-[Add Fullsight to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=fullsight&config=eyJ1cmwiOiJodHRwczovL2Z1bGxzaWdodC5hcHAvYXBpL21jcCJ9)
+[Add Fullsight to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=Fullsight&config=eyJ1cmwiOiJodHRwczovL2Z1bGxzaWdodC5hcHAvYXBpL21jcCJ9)
 
-Then sign in to Fullsight from Cursor's MCP settings. This adds the same tools without the plugin's skills. If the link doesn't open Cursor, add `{"mcpServers": {"fullsight": {"url": "https://fullsight.app/api/mcp"}}}` to `~/.cursor/mcp.json`.
+Then sign in to Fullsight from Cursor's MCP settings. This adds the same tools without the plugin's skills. If the link doesn't open Cursor, add `{"mcpServers": {"Fullsight": {"url": "https://fullsight.app/api/mcp"}}}` to `~/.cursor/mcp.json`.
 
 ### ChatGPT and other AI tools
 

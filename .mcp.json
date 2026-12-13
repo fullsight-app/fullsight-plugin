@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "fullsight": {
+    "Fullsight": {
       "type": "http",
       "url": "https://fullsight.app/api/mcp"
     }

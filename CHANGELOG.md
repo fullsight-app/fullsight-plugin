@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.2
+
+- Fullsight's MCP server is named `Fullsight` in Claude and Cursor, so their connector lists show it capitalized. In Claude Code it's now `plugin:fullsight:Fullsight`, and its tools are `mcp__plugin_fullsight_Fullsight__…`: sign in again with `/mcp` after updating, and update any permission rules that named the old tools. Codex and Gemini CLI keep `fullsight`, which their sign-in commands use.
+
 ## 0.7.1
 
 - Adds `assets/icon.png`, the Fullsight mark in purple on white, which Claude's manifest names as its `icon`. 0.7.0 named it without including the file.

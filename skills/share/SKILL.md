@@ -5,7 +5,7 @@ description: Prepare sending a Fullsight skill or approved MCP server to colleag
 
 # Share a skill or MCP server
 
-The tools come from the `fullsight` MCP server in this plugin. If they aren't available, or a call says the person isn't signed in, ask them to connect Fullsight and sign in: in Claude Code, run `/mcp` and choose `plugin:fullsight:fullsight`; in the Claude app, open Fullsight in Customize › Plugins and connect it under Connectors; in Cursor, sign in from Fullsight in Cursor's MCP settings; in Gemini CLI, run `/mcp auth fullsight`; in Codex, run `codex mcp login fullsight` or sign in from the plugin's settings; in ChatGPT, sign in from the plugin's settings. Then try again.
+The tools come from the `fullsight` MCP server in this plugin. If they aren't available, or a call says the person isn't signed in, ask them to connect Fullsight and sign in: in Claude Code, run `/mcp` and choose `plugin:fullsight:Fullsight`; in the Claude app, open Fullsight in Customize › Plugins and connect it under Connectors; in Cursor, sign in from Fullsight in Cursor's MCP settings; in Gemini CLI, run `/mcp auth fullsight`; in Codex, run `codex mcp login fullsight` or sign in from the plugin's settings; in ChatGPT, sign in from the plugin's settings. Then try again.
 
 This is for team workspaces. If the other Fullsight tools are there but `prepare_send` isn't, the person is in a personal workspace, where there's nobody to send to. Say so, and that the owner can turn it into a team workspace in Fullsight's Settings › Workspace if they want to share with others.
 

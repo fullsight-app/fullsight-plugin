@@ -21,7 +21,7 @@ if len(set(versions.values())) != 1:
     sys.exit(f"Versions differ: {versions}")
 if data[".claude-plugin/plugin.json"].get("hooks") != "./claude/hooks.json":
     sys.exit(".claude-plugin/plugin.json must point hooks at ./claude/hooks.json")
-urls = {data[".mcp.json"]["mcpServers"]["fullsight"]["url"], data["mcp.json"]["mcpServers"]["fullsight"]["url"], data[".cursor-plugin/plugin.json"]["mcpServers"]["fullsight"]["url"], data["gemini-extension.json"]["mcpServers"]["fullsight"]["httpUrl"]}
+urls = {data[".mcp.json"]["mcpServers"]["Fullsight"]["url"], data["mcp.json"]["mcpServers"]["fullsight"]["url"], data[".cursor-plugin/plugin.json"]["mcpServers"]["Fullsight"]["url"], data["gemini-extension.json"]["mcpServers"]["fullsight"]["httpUrl"]}
 if urls != {"https://fullsight.app/api/mcp"}:
     sys.exit(f"The MCP server addresses differ: {urls}")
 # Codex refuses a server entry with any other field ("unknown field"), and then never starts it or offers to sign in.
@@ -44,7 +44,7 @@ done
 say "skills: checked $(ls skills | wc -l | tr -d ' ')"
 
 # Every skill tells the person how to sign in in each tool the same way, so the wording can't drift apart again.
-signin='in Claude Code, run `/mcp` and choose `plugin:fullsight:fullsight`; in the Claude app, open Fullsight in Customize › Plugins and connect it under Connectors; in Cursor, sign in from Fullsight in Cursor'"'"'s MCP settings; in Gemini CLI, run `/mcp auth fullsight`; in Codex, run `codex mcp login fullsight` or sign in from the plugin'"'"'s settings; in ChatGPT, sign in from the plugin'"'"'s settings.'
+signin='in Claude Code, run `/mcp` and choose `plugin:fullsight:Fullsight`; in the Claude app, open Fullsight in Customize › Plugins and connect it under Connectors; in Cursor, sign in from Fullsight in Cursor'"'"'s MCP settings; in Gemini CLI, run `/mcp auth fullsight`; in Codex, run `codex mcp login fullsight` or sign in from the plugin'"'"'s settings; in ChatGPT, sign in from the plugin'"'"'s settings.'
 for f in skills/*/SKILL.md; do
   grep -qF "$signin" "$f" || { say "$f doesn't have the standard sign-in sentence (see skills/inbox/SKILL.md)"; fail=1; }
 done

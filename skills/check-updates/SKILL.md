@@ -5,7 +5,7 @@ description: Check whether the skills installed in this AI tool have newer versi
 
 # Check for updates
 
-The tools come from the `fullsight` MCP server in this plugin. If they aren't available, or a call says the person isn't signed in, ask them to connect Fullsight and sign in: in Claude Code, run `/mcp` and choose `plugin:fullsight:fullsight`; in the Claude app, open Fullsight in Customize › Plugins and connect it under Connectors; in Cursor, sign in from Fullsight in Cursor's MCP settings; in Gemini CLI, run `/mcp auth fullsight`; in Codex, run `codex mcp login fullsight` or sign in from the plugin's settings; in ChatGPT, sign in from the plugin's settings. Then try again.
+The tools come from the `fullsight` MCP server in this plugin. If they aren't available, or a call says the person isn't signed in, ask them to connect Fullsight and sign in: in Claude Code, run `/mcp` and choose `plugin:fullsight:Fullsight`; in the Claude app, open Fullsight in Customize › Plugins and connect it under Connectors; in Cursor, sign in from Fullsight in Cursor's MCP settings; in Gemini CLI, run `/mcp auth fullsight`; in Codex, run `codex mcp login fullsight` or sign in from the plugin's settings; in ChatGPT, sign in from the plugin's settings. Then try again.
 
 1. **Read what's installed.** If you can read files, list the skills folders (`~/.claude/skills`, `.claude/skills`, `~/.agents/skills`, `~/.cursor/skills` or `~/.gemini/skills`) and take `name`, `metadata.version` and `metadata.fullsight_id` from each `SKILL.md`'s frontmatter. Use `none` when there's no version, and leave `id` out when there's no Fullsight id.
 2. **Check.** Call `check_updates` with `installed`: each skill's `name`, `version` and `id`. Only those go to Fullsight, and it doesn't store them.

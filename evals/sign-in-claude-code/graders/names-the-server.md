@@ -1,4 +1,4 @@
 ---
 type: regex
-pattern: 'plugin:fullsight:fullsight'
+pattern: 'plugin:fullsight:Fullsight'
 ---
