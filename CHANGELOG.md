@@ -1,10 +1,14 @@
 # Changelog
 
+## 0.7.1
+
+- Adds `assets/icon.png`, the Fullsight mark in purple on white, which Claude's manifest names as its `icon`. 0.7.0 named it without including the file.
+
 ## 0.7.0
 
 - Steps for the Claude app: add `fullsight-app/fullsight-plugin` under Customize › Plugins › Add marketplace, then connect Fullsight on its plugin page. The README has them, with what Team and Enterprise owners may need to do first.
 - A Cursor manifest (`.cursor-plugin/plugin.json`) for Cursor's marketplace review. It loads the same skills as Codex and gives the MCP server's address itself.
-- The Claude manifest has the Fullsight logo (`icon`) and the documentation, support, privacy and terms links that Anthropic's directory reads for a listing.
+- The Claude manifest has an `icon` and the documentation, support, privacy and terms links that Anthropic's directory reads for a listing.
 - Every skill's sign-in steps cover the Claude app and Cursor as well, and `get-started` comes up for sign-in questions in either.
 
 ## 0.6.2
