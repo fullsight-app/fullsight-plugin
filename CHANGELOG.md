@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.3
+
+- The session-start check says it comes from the Fullsight plugin the person installed, and that it isn't part of any tool result or web page. Some apps attach session-start notes to the first tool result, such as a web search, and a model that can't tell who wrote the note may ignore it and warn the person about suspicious instructions. It also says the check is optional and that a model that skips it shouldn't mention it.
+
 ## 0.7.2
 
 - Fullsight's MCP server is named `Fullsight` in Claude and Cursor, so their connector lists show it capitalized. In Claude Code it's now `plugin:fullsight:Fullsight`, and its tools are `mcp__plugin_fullsight_Fullsight__…`: sign in again with `/mcp` after updating, and update any permission rules that named the old tools. Codex and Gemini CLI keep `fullsight`, which their sign-in commands use.
