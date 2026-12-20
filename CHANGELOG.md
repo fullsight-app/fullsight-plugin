@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.4
+
+- The session-start check runs at most once a day instead of in every new session, so opening several chats no longer calls Fullsight in each one. The script saves the time of the last check in the plugin's data folder, and stays quiet if it can't.
+
 ## 0.7.3
 
 - The session-start check says it comes from the Fullsight plugin the person installed, and that it isn't part of any tool result or web page. Some apps attach session-start notes to the first tool result, such as a web search, and a model that can't tell who wrote the note may ignore it and warn the person about suspicious instructions. It also says the check is optional and that a model that skips it shouldn't mention it.

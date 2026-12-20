@@ -88,7 +88,7 @@ In Claude Code they're `/fullsight:install-skill` and so on.
 
 ### The check at the start of a Claude Code session
 
-When a Claude Code session starts, the plugin reads the name, version and Fullsight id of each skill in `~/.claude/skills` and the project's `.claude/skills`, and asks Claude to call `check_updates` once. If a skill has a newer version in Fullsight, or something is waiting in your inbox, Claude mentions it in a line. Otherwise it says nothing. The names, versions and ids go to Fullsight for that check and aren't stored. To turn it off, set `FULLSIGHT_SESSION_CHECK=off` in your environment.
+When a Claude Code session starts, and at most once a day, the plugin reads the name, version and Fullsight id of each skill in `~/.claude/skills` and the project's `.claude/skills`, and asks Claude to call `check_updates`. If a skill has a newer version in Fullsight, or something is waiting in your inbox, Claude mentions it in a line. Otherwise it says nothing. The names, versions and ids go to Fullsight for that check and aren't stored. The time of the last check is kept in the plugin's data folder on your computer. To turn it off, set `FULLSIGHT_SESSION_CHECK=off` in your environment.
 
 It runs in Claude Code, and may also run in Cowork sessions on your computer, which load a plugin's hooks. Its files are in `claude/` rather than `hooks/`, so Codex, Cursor and other tools that load `hooks/` by default don't run it.
 

@@ -1,5 +1,5 @@
 {
-  "description": "At the start of a Claude Code session, ask Claude to check Fullsight once for skill updates and anything waiting in your inbox. Set FULLSIGHT_SESSION_CHECK=off to turn it off.",
+  "description": "At the start of a Claude Code session, at most once a day, ask Claude to check Fullsight for skill updates and anything waiting in your inbox. Set FULLSIGHT_SESSION_CHECK=off to turn it off.",
   "hooks": {
     "SessionStart": [
       {
