@@ -101,7 +101,7 @@ In Claude Code they're `/fullsight:install-skill` and so on.
 
 ## Changing the plugin
 
-Run `sh scripts/check.sh` before committing. It checks that the manifests parse and their versions match, that the plugin has no hooks, and that every skill has a name, a description and a way to sign in, and runs `claude plugin validate --strict` when Claude Code is installed. Raise `version` in `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json` and `gemini-extension.json` for any change people should get: installs stay on the old version until it changes. Note what changed in `CHANGELOG.md`. After pushing, publish a GitHub release tagged with the new version (`v0.5.0` and so on): Gemini CLI installs and updates from the latest release, not from `main`.
+Run `sh scripts/check.sh` before committing. It checks that the manifests parse and their versions match, that the plugin has no hooks, and that every skill has a name, a description and a way to sign in, and runs `claude plugin validate --strict` when Claude Code is installed. Raise `version` in `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json` and `gemini-extension.json` for any change people should get: installs stay on the old version until it changes. Note what changed in `CHANGELOG.md`. Once that's pushed to `main` and the checks pass, GitHub Actions publishes the release with those notes. Gemini CLI installs and updates from the latest release, not from `main`.
 
 ## Privacy
 

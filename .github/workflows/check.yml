@@ -17,3 +17,27 @@ jobs:
         run: npm install -g @anthropic-ai/claude-code
       - name: Run the checks
         run: sh scripts/check.sh
+
+  # Publishes a release when the version is new, so it's credited to the repository rather than to whoever pushed.
+  # Gemini CLI installs from the latest release.
+  release:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release this version if it has no release yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released."
+            exit 0
+          fi
+          awk -v v="## $version" '$0 == v { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "CHANGELOG.md has nothing for $version."; exit 1; }
+          printf '\nTo update in Claude Code, run `claude plugin update fullsight@fullsight` and restart.\n' >> notes.md
+          gh release create "v$version" --target "$GITHUB_SHA" --title "Fullsight $version" --notes-file notes.md --latest
