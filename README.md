@@ -63,6 +63,7 @@ Either way, you approve the connection on a Fullsight page that says what it can
 - "Bring my skills and MCP servers into Fullsight." Finds the skills, MCP servers and plugins set up in this tool and brings in the ones you pick: skills as your private drafts, MCP servers sent for review under your name. Secrets stay on your computer: it sends the names of variables and headers, never their values.
 - "Set me up with Fullsight." In a tool you just connected, installs your own skills and the ones colleagues sent you, adds your MCP servers, and asks about anything still waiting for an answer.
 - "Are my skills up to date?" Compares your installed skills with Fullsight's latest versions and offers to update them. Skills installed from Fullsight carry their version and a Fullsight id in `SKILL.md`, so it knows which skill each one is.
+- "Can I get a Cursor seat?" Writes a request to your company for a seat, an app, a skill, a tool or an answer, and files it under your name once you agree. You see the answer in Fullsight.
 - "Save a handoff" and, in another tool, "pick up my last handoff". Carries where you got to from one AI tool to the next. No one else at your company can read your handoffs, admins included, and each is deleted after 14 days.
 - "Save this skill to Fullsight." Keeps a skill you made in your Fullsight library as a private draft, so you can install it in your other AI tools. Only text files can be saved this way; upload folders with images on the site.
 - "Send our code-review skill to the platform team." Prepares the send and gives you a link to confirm it on Fullsight. Nothing is sent from your AI tool.
@@ -74,39 +75,33 @@ The assistant asks before installing or adding anything. Skills, server descript
 | Skill | What it does |
 | :- | :- |
 | `install-skill` | Find a company skill and install it |
-| `inbox` | See and answer what colleagues sent you |
+| `inbox` | See and answer what colleagues sent you, and check your installed skills for newer versions |
 | `add-mcp-server` | Find an approved MCP server and add it |
+| `request` | Ask your company for a seat, an app, a skill or a tool |
 | `save-skill` | Save a skill to your library as a private draft |
 | `get-started` | See what's left to set up, and do the steps an AI tool can |
 | `import-my-setup` | Bring the skills, MCP servers and plugins in this tool into Fullsight |
 | `set-me-up` | Set up everything you have in Fullsight in this tool |
-| `check-updates` | Check your installed skills for newer versions |
 | `handoff` | Save where you got to, or pick up a handoff in another tool |
 | `share` | Prepare a send for you to confirm on Fullsight |
 
 In Claude Code they're `/fullsight:install-skill` and so on.
-
-### The check at the start of a Claude Code session
-
-When a Claude Code session starts, and at most once a day, the plugin reads the name, version and Fullsight id of each skill in `~/.claude/skills` and the project's `.claude/skills`, and asks Claude to call `check_updates`. If a skill has a newer version in Fullsight, or something is waiting in your inbox, Claude mentions it in a line. Otherwise it says nothing. The names, versions and ids go to Fullsight for that check and aren't stored. The time of the last check is kept in the plugin's data folder on your computer. To turn it off, set `FULLSIGHT_SESSION_CHECK=off` in your environment.
-
-It runs in Claude Code, and may also run in Cowork sessions on your computer, which load a plugin's hooks. Its files are in `claude/` rather than `hooks/`, so Codex, Cursor and other tools that load `hooks/` by default don't run it.
 
 ## What's in the repository
 
 | Path | For |
 | :- | :- |
 | `skills/` | The ten skills, shared by every tool |
-| `claude/` | Claude Code only: the check at the start of a session |
 | `.claude-plugin/`, `.mcp.json` | Claude's manifest, marketplace and MCP server (the Claude app and Claude Code) |
 | `.cursor-plugin/` | Cursor's manifest, with the MCP server's address; it reads `skills/` like Codex |
 | `plugin.json`, `mcp.json`, `.agents/plugins/marketplace.json`, `assets/` | Codex and ChatGPT's manifest, MCP server, marketplace and logo |
 | `gemini-extension.json` | Gemini CLI's manifest and MCP server |
-| `scripts/check.sh`, `tests/` | Checks run before each release and on every push |
+| `scripts/check.sh` | Checks run before each release and on every push |
+| `evals/` | Behavior tests, run by hand with `claude plugin eval` |
 
 ## Changing the plugin
 
-Run `sh scripts/check.sh` before committing. It checks that the manifests parse and their versions match, that nothing is in `hooks/`, runs the session check against sample skills, and runs `claude plugin validate --strict` when Claude Code is installed. Raise `version` in `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json` and `gemini-extension.json` for any change people should get: installs stay on the old version until it changes. Note what changed in `CHANGELOG.md`. After pushing, publish a GitHub release tagged with the new version (`v0.5.0` and so on): Gemini CLI installs and updates from the latest release, not from `main`.
+Run `sh scripts/check.sh` before committing. It checks that the manifests parse and their versions match, that the plugin has no hooks, and that every skill has a name, a description and a way to sign in, and runs `claude plugin validate --strict` when Claude Code is installed. Raise `version` in `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `plugin.json` and `gemini-extension.json` for any change people should get: installs stay on the old version until it changes. Note what changed in `CHANGELOG.md`. After pushing, publish a GitHub release tagged with the new version (`v0.5.0` and so on): Gemini CLI installs and updates from the latest release, not from `main`.
 
 ## Privacy
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0
+
+- The check at the start of a Claude Code session is gone, so the plugin no longer runs a script or has any hooks. Fullsight emails people when a colleague sends them something or a skill they were sent gets a new version, unless that's turned off, and asking "are my skills up to date?" still checks. If you set `FULLSIGHT_SESSION_CHECK`, you can remove it.
+- `inbox` covers both kinds of news: what colleagues sent you, and newer versions of the skills you've installed. It replaces `check-updates`, which had reported the inbox too.
+- New `request` skill: ask your company for a seat, a higher limit, a new AI app, a skill, a tool or an answer. It checks whether a skill or MCP server already exists first, shows you the exact text, and files it only once you agree.
+- `set-me-up` and `inbox` check each skills folder separately, so one your AI tool isn't allowed to read doesn't stop it finding skills in the others, and they say which they couldn't read.
+- Sign-in steps for each AI tool are in `get-started` alone, and the other skills point to it.
+
 ## 0.7.4
 
 - The session-start check runs at most once a day instead of in every new session, so opening several chats no longer calls Fullsight in each one. The script saves the time of the last check in the plugin's data folder, and stays quiet if it can't.

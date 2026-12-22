@@ -16,13 +16,14 @@
         }
       },
       "annotations": {
+        "title": "Find skills",
         "readOnlyHint": true
       }
     },
     {
       "name": "get_skill",
       "title": "Get a skill's files",
-      "description": "Read a skill's files and scan findings, to review it or install it. Say which AI tool this is, so the install steps fit.",
+      "description": "Read a skill's files and scan findings, to review it or install it. The install steps are for the AI tool named in client.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -50,13 +51,14 @@
         ]
       },
       "annotations": {
+        "title": "Get a skill's files",
         "readOnlyHint": true
       }
     },
     {
       "name": "my_skills",
       "title": "See my skills",
-      "description": "List the skills the person saved or uploaded to Fullsight, private drafts included. Use get_skill to install one in this tool.",
+      "description": "List the skills the person saved or uploaded to Fullsight, private drafts included.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -69,13 +71,14 @@
         }
       },
       "annotations": {
+        "title": "See my skills",
         "readOnlyHint": true
       }
     },
     {
       "name": "save_skill",
       "title": "Save a skill to my library",
-      "description": "Save a skill to the person's Fullsight library as a private draft, so they can install it in their other AI tools. Pass every file in the skill folder, with SKILL.md (frontmatter with name and description) at the top. To save a new version of one of their own drafts, pass its skill_id. Only when the person asked to save it.",
+      "description": "Save a skill to the person's Fullsight library as a private draft, so they can install it in their other AI tools. Takes every file in the skill folder, with SKILL.md (frontmatter with name and description) at the top. With the skill_id of one of their own drafts, it saves a new version of that draft. For when the person asks to save a skill.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -105,7 +108,7 @@
             }
           },
           "skill_id": {
-            "description": "One of the person's own drafts, from my_skills, to save a new version of it.",
+            "description": "The id of one of the person's own drafts, to save a new version of it.",
             "type": "string",
             "maxLength": 100
           }
@@ -115,6 +118,7 @@
         ]
       },
       "annotations": {
+        "title": "Save a skill to my library",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -145,6 +149,7 @@
         }
       },
       "annotations": {
+        "title": "Set me up in this AI tool",
         "readOnlyHint": true
       }
     },
@@ -158,13 +163,14 @@
         "properties": {}
       },
       "annotations": {
+        "title": "What's left to set up",
         "readOnlyHint": true
       }
     },
     {
       "name": "import_mcp_servers",
       "title": "Bring my MCP servers into Fullsight",
-      "description": "Add MCP servers the person already uses in this AI tool to Fullsight, so their company can review them and colleagues can set them up. Each new one goes to review under their name; ones Fullsight already has are left as they are. Pass names, URLs, commands and the names of variables and headers, never a key, token or other secret. Only the servers the person picked, when they asked.",
+      "description": "Add MCP servers the person already uses in this AI tool to Fullsight, so their company can review them and colleagues can set them up. Each new one goes to review under their name; ones Fullsight already has are left as they are. Takes names, URLs, commands and the names of variables and headers, never a key, token or other secret. For when the person asks, with the servers they picked.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -256,6 +262,7 @@
         ]
       },
       "annotations": {
+        "title": "Bring my MCP servers into Fullsight",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -285,13 +292,14 @@
         ]
       },
       "annotations": {
+        "title": "Get coding-agent telemetry settings for this laptop",
         "readOnlyHint": true
       }
     },
     {
       "name": "check_updates",
       "title": "Check my skills for updates",
-      "description": "Compare the skills installed in this AI tool with Fullsight's latest versions, and count what's waiting in the person's inbox. Pass the installed skills' names, versions and Fullsight ids (from each SKILL.md's frontmatter) if you can read them; ones Fullsight doesn't know are ignored and nothing is stored.",
+      "description": "Compare the skills installed in this AI tool with Fullsight's latest versions, and count what's waiting in the person's inbox. Takes the installed skills' names, versions and Fullsight ids, from each SKILL.md's frontmatter; ones Fullsight doesn't know are ignored and nothing is stored.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -327,13 +335,14 @@
         }
       },
       "annotations": {
+        "title": "Check my skills for updates",
         "readOnlyHint": true
       }
     },
     {
       "name": "save_handoff",
       "title": "Save a handoff",
-      "description": "Save where the person got to, so they can pick it up in another AI tool. Write a title and a self-contained summary: the goal, what's done, decisions made, open questions and next steps, with the file paths, names or links needed. Leave out API keys, tokens, passwords and connection strings, even ones the person pasted: say where they keep them instead. Only they can read it, admins included, and it's deleted after 14 days. Only when they asked.",
+      "description": "Save where the person got to, so they can pick it up in another AI tool. Takes a title and a summary that never holds API keys, tokens, passwords or connection strings. Only they can read it, admins included, and it's deleted after 14 days. For when the person asks to save one.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -347,7 +356,8 @@
           "summary": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 20000
+            "maxLength": 20000,
+            "description": "Self-contained: the goal, what's done, decisions made, open questions and next steps, with the file paths, names or links needed. For a secret, where it's kept rather than its value."
           },
           "client": {
             "description": "The AI tool you're running in.",
@@ -369,6 +379,7 @@
         ]
       },
       "annotations": {
+        "title": "Save a handoff",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false,
@@ -378,13 +389,14 @@
     {
       "name": "my_handoffs",
       "title": "See my handoffs",
-      "description": "List the handoffs the person saved in the last 14 days, newest first, with where each came from. Use get_handoff to read one.",
+      "description": "List the handoffs the person saved in the last 14 days, newest first, with where each came from.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {}
       },
       "annotations": {
+        "title": "See my handoffs",
         "readOnlyHint": true
       }
     },
@@ -403,13 +415,14 @@
         }
       },
       "annotations": {
+        "title": "Pick up a handoff",
         "readOnlyHint": true
       }
     },
     {
       "name": "delete_handoff",
       "title": "Delete a handoff",
-      "description": "Delete one of the person's handoffs, or all of them. Only when they asked.",
+      "description": "Delete one of the person's handoffs, or all of them. Only for when the person asks to delete them.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -426,6 +439,7 @@
         }
       },
       "annotations": {
+        "title": "Delete a handoff",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": true,
@@ -435,20 +449,21 @@
     {
       "name": "my_skill_inbox",
       "title": "See skills and MCP servers sent to me",
-      "description": "List skills and MCP servers colleagues sent the person, with who sent them and whether they've responded. Use get_skill or get_mcp_server_setup to install one.",
+      "description": "List skills and MCP servers colleagues sent the person, with who sent them and whether they've responded.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "properties": {}
       },
       "annotations": {
+        "title": "See skills and MCP servers sent to me",
         "readOnlyHint": true
       }
     },
     {
       "name": "respond_to_skill",
       "title": "Respond to a skill in my inbox",
-      "description": "Record the person's answer to a skill sent to them: accept it, decline it, or mark it installed. Only do this when they've said so.",
+      "description": "Record the person's answer to a skill sent to them: accept it, decline it, or mark it installed. For when the person has said which.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -484,6 +499,7 @@
         ]
       },
       "annotations": {
+        "title": "Respond to a skill in my inbox",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true
@@ -492,7 +508,7 @@
     {
       "name": "respond_to_mcp_server",
       "title": "Respond to an MCP server in my inbox",
-      "description": "Record the person's answer to an MCP server sent to them: accept it, decline it, or mark it installed once they've added it. Only do this when they've said so.",
+      "description": "Record the person's answer to an MCP server sent to them: accept it, decline it, or mark it installed once they've added it. For when the person has said which.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -528,6 +544,7 @@
         ]
       },
       "annotations": {
+        "title": "Respond to an MCP server in my inbox",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": true
@@ -548,6 +565,7 @@
         }
       },
       "annotations": {
+        "title": "Find MCP servers",
         "readOnlyHint": true
       }
     },
@@ -582,13 +600,14 @@
         ]
       },
       "annotations": {
+        "title": "Get an MCP server's setup",
         "readOnlyHint": true
       }
     },
     {
       "name": "request_tool",
       "title": "Make a request or share an idea",
-      "description": "When nothing at the company fits, file a request on the person's behalf in Fullsight's Requests page: a skill, a tool or connector, an AI app or platform, access or a seat, a workflow idea, an automation, or help and guidance. Only they and the company's approvers, admins and owners can see it; one of them answers it. Only do this once they've agreed to it.",
+      "description": "When nothing at the company fits, file a request on the person's behalf in Fullsight's Requests page: a skill, a tool or connector, an AI app or platform, access or a seat, a workflow idea, an automation, or help and guidance. Only they and the company's approvers, admins and owners can see it; one of them answers it. For when the person has agreed to file it.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -620,6 +639,7 @@
         ]
       },
       "annotations": {
+        "title": "Make a request or share an idea",
         "readOnlyHint": false,
         "destructiveHint": false,
         "idempotentHint": false
@@ -628,7 +648,7 @@
     {
       "name": "find_recipients",
       "title": "Find people and groups to send to",
-      "description": "Search the people and groups this person could send to, by name. Use the ids with prepare_send.",
+      "description": "Search the people and groups this person could send to, by name. Returns the ids a send needs.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -645,13 +665,14 @@
         ]
       },
       "annotations": {
+        "title": "Find people and groups to send to",
         "readOnlyHint": true
       }
     },
     {
       "name": "prepare_send",
       "title": "Prepare a send for the person to confirm",
-      "description": "Set up sending a skill or an approved MCP server to people, groups or everyone. This sends nothing: it returns a link where the person checks it and confirms it. Only use it when the person asked for this send themselves.",
+      "description": "Set up sending a skill or an approved MCP server to people, groups or everyone. This sends nothing: it returns a link where the person checks it and confirms it. For when the person asked for this send themselves.",
       "inputSchema": {
         "type": "object",
         "$schema": "https://json-schema.org/draft/2020-12/schema",
@@ -666,11 +687,11 @@
           "id": {
             "type": "string",
             "maxLength": 100,
-            "description": "From find_skills or find_mcp_servers."
+            "description": "The skill's or MCP server's Fullsight id."
           },
           "people": {
             "default": [],
-            "description": "Person ids from find_recipients.",
+            "description": "Person ids.",
             "maxItems": 100,
             "type": "array",
             "items": {
@@ -680,7 +701,7 @@
           },
           "groups": {
             "default": [],
-            "description": "Group ids from find_recipients.",
+            "description": "Group ids.",
             "maxItems": 20,
             "type": "array",
             "items": {
@@ -700,6 +721,7 @@
         ]
       },
       "annotations": {
+        "title": "Prepare a send for the person to confirm",
         "readOnlyHint": true
       }
     }
