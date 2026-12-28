@@ -46,7 +46,7 @@ done
 say "skills: checked $(ls skills | wc -l | tr -d ' ')"
 
 # get-started has the sign-in steps for each tool, and every other skill points to it, so there's one copy to keep right.
-signin='in Claude Code, run `/mcp` and choose `plugin:fullsight:Fullsight`; in the Claude app, open Fullsight in Customize › Plugins and connect it under Connectors; in Cursor, sign in from Fullsight in Cursor'"'"'s MCP settings; in Gemini CLI, run `/mcp auth fullsight`; in Codex, run `codex mcp login fullsight` or sign in from the plugin'"'"'s settings; in ChatGPT, sign in from the plugin'"'"'s settings.'
+signin='in Claude Code, run `/mcp` and choose `plugin:fullsight:Fullsight`; in the Claude app, open Fullsight in Customize › Plugins and connect it under Connectors; in Grok Build (formerly Cursor), open Customize, find Fullsight under MCPs and sign in, or in the `grok` terminal tool, run `/mcps`, choose Fullsight and press `i`; in Gemini CLI, run `/mcp auth fullsight`; in Codex, run `codex mcp login fullsight` or sign in from the plugin'"'"'s settings; in ChatGPT, sign in from the plugin'"'"'s settings.'
 pointer='follow the `get-started` skill to help them sign in, then try again.'
 for f in skills/*/SKILL.md; do
   if [ "$f" = skills/get-started/SKILL.md ]; then want=$signin; else want=$pointer; fi

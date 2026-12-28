@@ -1,4 +1,4 @@
-# Fullsight plugin for Claude, Codex, Cursor and Gemini CLI
+# Fullsight plugin for Claude, Codex, Grok Build and Gemini CLI
 
 Find, install and share the AI skills and MCP servers your company approved in [Fullsight](https://fullsight.app), without leaving your AI tool.
 
@@ -40,13 +40,13 @@ gemini extensions install https://github.com/fullsight-app/fullsight-plugin
 
 Then start Gemini CLI, run `/mcp auth fullsight` and sign in to Fullsight in the browser. Fullsight has no Gemini CLI setup steps yet for the MCP servers your company approved, so in Gemini CLI the plugin finds them but says it can't add them.
 
-### Cursor
+### Grok Build (formerly Cursor)
 
-The plugin isn't in Cursor's marketplace yet. Until it is, add Fullsight's MCP server with this link, which Cursor asks you to confirm:
+The plugin isn't in Grok Build's marketplace yet. Until it is, add Fullsight's MCP server with this link, which Grok Build asks you to confirm:
 
-[Add Fullsight to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=Fullsight&config=eyJ1cmwiOiJodHRwczovL2Z1bGxzaWdodC5hcHAvYXBpL21jcCJ9)
+[Add Fullsight to Grok Build](cursor://anysphere.cursor-deeplink/mcp/install?name=Fullsight&config=eyJ1cmwiOiJodHRwczovL2Z1bGxzaWdodC5hcHAvYXBpL21jcCJ9)
 
-Then sign in to Fullsight from Cursor's MCP settings. This adds the same tools without the plugin's skills. If the link doesn't open Cursor, add `{"mcpServers": {"Fullsight": {"url": "https://fullsight.app/api/mcp"}}}` to `~/.cursor/mcp.json`.
+Then open Customize in Grok Build's sidebar, find Fullsight under MCPs and sign in. This adds the same tools without the plugin's skills. If the link doesn't open Grok Build, add `{"mcpServers": {"Fullsight": {"url": "https://fullsight.app/api/mcp"}}}` to `~/.cursor/mcp.json`.
 
 ### ChatGPT and other AI tools
 
@@ -63,7 +63,7 @@ Either way, you approve the connection on a Fullsight page that says what it can
 - "Bring my skills and MCP servers into Fullsight." Finds the skills, MCP servers and plugins set up in this tool and brings in the ones you pick: skills as your private drafts, MCP servers sent for review under your name. Secrets stay on your computer: it sends the names of variables and headers, never their values.
 - "Set me up with Fullsight." In a tool you just connected, installs your own skills and the ones colleagues sent you, adds your MCP servers, and asks about anything still waiting for an answer.
 - "Are my skills up to date?" Compares your installed skills with Fullsight's latest versions and offers to update them. Skills installed from Fullsight carry their version and a Fullsight id in `SKILL.md`, so it knows which skill each one is.
-- "Can I get a Cursor seat?" Writes a request to your company for a seat, an app, a skill, a tool or an answer, and files it under your name once you agree. You see the answer in Fullsight.
+- "Can I get a Grok Build seat?" Writes a request to your company for a seat, an app, a skill, a tool or an answer, and files it under your name once you agree. You see the answer in Fullsight.
 - "Save a handoff" and, in another tool, "pick up my last handoff". Carries where you got to from one AI tool to the next. No one else at your company can read your handoffs, admins included, and each is deleted after 14 days.
 - "Save this skill to Fullsight." Keeps a skill you made in your Fullsight library as a private draft, so you can install it in your other AI tools. Only text files can be saved this way; upload folders with images on the site.
 - "Send our code-review skill to the platform team." Prepares the send and gives you a link to confirm it on Fullsight. Nothing is sent from your AI tool.
@@ -93,7 +93,7 @@ In Claude Code they're `/fullsight:install-skill` and so on.
 | :- | :- |
 | `skills/` | The ten skills, shared by every tool |
 | `.claude-plugin/`, `.mcp.json` | Claude's manifest, marketplace and MCP server (the Claude app and Claude Code) |
-| `.cursor-plugin/` | Cursor's manifest, with the MCP server's address; it reads `skills/` like Codex |
+| `.cursor-plugin/` | Grok Build's manifest, with the MCP server's address; it reads `skills/` like Codex |
 | `plugin.json`, `mcp.json`, `.agents/plugins/marketplace.json`, `assets/` | Codex and ChatGPT's manifest, MCP server, marketplace and logo |
 | `gemini-extension.json` | Gemini CLI's manifest and MCP server |
 | `scripts/check.sh` | Checks run before each release and on every push |

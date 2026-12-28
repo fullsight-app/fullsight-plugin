@@ -22,7 +22,7 @@
     {
       "id": "connect",
       "step": "Connect your first AI platform",
-      "detail": "Add an admin key for Claude, ChatGPT, Cursor, Copilot, Gemini or the OpenAI API. Removing seats is opt-in.",
+      "detail": "Add an admin key for Claude, ChatGPT, Grok Build, Copilot, Gemini or the OpenAI API. Removing seats is opt-in.",
       "done": true,
       "optional": false,
       "problem": null,

@@ -19,12 +19,12 @@ Read only the files below that exist, for the tool you're running in (and, if th
 | :- | :- | :- | :- |
 | Claude Code | `~/.claude/skills/*/`, `.claude/skills/*/` | `mcpServers` in `~/.claude.json` (at the top, and under `projects` for this folder) and in `.mcp.json` | `~/.claude/plugins/installed_plugins.json`, then each plugin's folder |
 | Codex | `~/.agents/skills/*/`, `~/.codex/skills/*/`, `.agents/skills/*/` | `[mcp_servers.*]` in `~/.codex/config.toml` | Installed plugins' folders, if Codex keeps them under `~/.codex/plugins/` |
-| Cursor | `~/.cursor/skills/*/`, `.cursor/skills/*/` | `mcpServers` in `~/.cursor/mcp.json` and `.cursor/mcp.json` | None |
+| Grok Build (formerly Cursor) | `~/.cursor/skills/*/`, `.cursor/skills/*/`, `~/.agents/skills/*/`, `.agents/skills/*/`; for the `grok` command, also `~/.grok/skills/*/`, `.grok/skills/*/` | `mcpServers` in `~/.cursor/mcp.json` and `.cursor/mcp.json`; for the `grok` command, also `[mcp_servers.*]` in `~/.grok/config.toml` and `.grok/config.toml` | None |
 | Gemini CLI | `~/.gemini/skills/*/`, `.gemini/skills/*/` | `mcpServers` in `~/.gemini/settings.json` and `.gemini/settings.json` | `~/.gemini/extensions/*/gemini-extension.json` and each extension's folder |
 
 A plugin or extension is brought in as what's inside it: the skills in its `skills/` folder and the servers in its `.mcp.json`, `plugin.json` or `gemini-extension.json`. Fullsight has no place for its commands, hooks or agents; say so if it has any.
 
-In ChatGPT or claude.ai, which can't read files on the computer, say this works from Claude Code, Codex, Cursor or Gemini CLI, and offer to save a skill they paste in with the `save-skill` skill instead.
+In ChatGPT or claude.ai, which can't read files on the computer, say this works from Claude Code, Codex, Grok Build or Gemini CLI, and offer to save a skill they paste in with the `save-skill` skill instead.
 
 **Leave out:**
 - Fullsight's own server (`fullsight.app/api/mcp`) and this plugin.

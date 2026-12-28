@@ -1,6 +1,6 @@
 ---
 name: request
-description: Ask the person's company for something to do with AI - a seat or higher limit in an AI tool, a new AI app, a skill or MCP server that doesn't exist yet, an automation, or an answer about what's allowed - by filing a request in their Fullsight team workspace. Use when they ask how to get access to an AI tool ("can I get a Cursor seat?", "I keep hitting my Claude limit"), want their company to add or approve one, or have an idea to suggest.
+description: Ask the person's company for something to do with AI - a seat or higher limit in an AI tool, a new AI app, a skill or MCP server that doesn't exist yet, an automation, or an answer about what's allowed - by filing a request in their Fullsight team workspace. Use when they ask how to get access to an AI tool ("can I get a Grok Build seat?", "can I get a Cursor seat?", "I keep hitting my Claude limit"), want their company to add or approve one, or have an idea to suggest.
 ---
 
 # Ask my company for something

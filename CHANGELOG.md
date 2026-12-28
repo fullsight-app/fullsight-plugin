@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.1
+
+- Cursor was renamed Grok Build on November 30, 2026, so the README and the skills now say Grok Build. They mention the old name where you might look for it.
+- Folders such as `~/.cursor`, the `cursor://` install link and the `cursor` value Fullsight's tools take are unchanged.
+- The Grok Build sign-in steps now point to Customize, and to `/mcps` in the `grok` terminal tool.
+- `set-me-up`, `inbox` and `import-my-setup` also look in `~/.grok/skills`, which the `grok` command reads.
+
 ## 0.8.0
 
 - The check at the start of a Claude Code session is gone, so the plugin no longer runs a script or has any hooks. Fullsight emails people when a colleague sends them something or a skill they were sent gets a new version, unless that's turned off, and asking "are my skills up to date?" still checks. If you set `FULLSIGHT_SESSION_CHECK`, you can remove it.
